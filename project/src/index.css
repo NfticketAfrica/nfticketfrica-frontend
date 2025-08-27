@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply min-h-screen;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sora font-bold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300 inline-flex items-center justify-center gap-2;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary/90 hover:scale-[1.02] shadow-lg shadow-primary/20;
+  }
+  .btn-secondary {
+    @apply bg-emerald text-white hover:bg-emerald/90 hover:scale-[1.02] shadow-lg shadow-emerald/20;
+  }
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary/10 hover:scale-[1.02];
+  }
+  .btn-connect {
+    @apply bg-primary text-white hover:bg-primary/90 hover:scale-[1.02] shadow-lg shadow-primary/20;
+  }
+  .btn-back {
+    @apply text-gray-600 dark:text-gray-400 hover:text-primary transition-colors duration-200 inline-flex items-center gap-2;
+  }
+  .card {
+    @apply bg-white dark:bg-jet-light rounded-xl shadow-xl p-6 transition-all duration-300 border border-gray-100 dark:border-gray-800;
+  }
+  .event-card {
+    @apply card hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/10 cursor-pointer;
+  }
+  .ticket-card {
+    @apply card hover:scale-[1.02] hover:shadow-2xl hover:shadow-emerald/10 cursor-pointer;
+  }
+  .dashboard-card {
+    @apply card hover:scale-[1.02] hover:shadow-2xl hover:shadow-gold/10;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-jet-lighter text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary;
+  }
+  .subtitle {
+    @apply text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-3xl;
+  }
+  .pattern-overlay {
+    @apply absolute inset-0 opacity-[0.07] pointer-events-none z-0 bg-repeat;
+  }
+}
+
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-jet-lighter;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/50 hover:bg-primary rounded-full;
+}
